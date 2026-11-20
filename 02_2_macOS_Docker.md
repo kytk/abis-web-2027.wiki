@@ -101,7 +101,7 @@
 2. **次の 1 行をコピーしてターミナルに貼り付け、`return` を押します。**
 
     ```
-    cd ~/Desktop; set -o pipefail; curl -fsSL https://github.com/kytk/abis-web-2027/releases/latest/download/abis-2027-launcher-macos.tar.gz | tar xz -C ~/Desktop && open ~/Desktop/abis-2027-launcher-macos
+    cd ~/Desktop; set -o pipefail; curl -fsSL https://github.com/kytk/abis-web-2027/releases/latest/download/abis-2027-launcher-macos.tar.gz | tar xz && open ~/Desktop/abis-2027-launcher-macos
     ```
 
     デスクトップに `abis-2027-launcher-macos` フォルダができ、Finder で開きます。
