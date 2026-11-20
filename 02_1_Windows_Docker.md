@@ -74,10 +74,10 @@
    貼り付けは右クリックまたは `Ctrl` + `V` です。
 
     ```
-    curl.exe -fsSL -o "$env:TEMP\abis-2027-launcher-windows.zip" https://github.com/kytk/abis-web-2027/releases/latest/download/abis-2027-launcher-windows.zip; if ($?) { New-Item -ItemType Directory -Force "$HOME\abis-2027-launcher-windows" | Out-Null; tar.exe -xf "$env:TEMP\abis-2027-launcher-windows.zip" -C "$HOME\abis-2027-launcher-windows"; if ($?) { explorer.exe "$HOME\abis-2027-launcher-windows" } }
+    curl.exe -fsSL -o "$env:TEMP\abis-2027-launcher-windows.zip" https://github.com/kytk/abis-web-2027/releases/latest/download/abis-2027-launcher-windows.zip; if ($?) { New-Item -ItemType Directory -Force "$HOME\Desktop\abis-2027-launcher-windows" | Out-Null; tar.exe -xf "$env:TEMP\abis-2027-launcher-windows.zip" -C "$HOME\Desktop\abis-2027-launcher-windows"; if ($?) { explorer.exe "$HOME\Desktop\abis-2027-launcher-windows" } }
     ```
 
-    ユーザーフォルダ（`C:\Users\<ユーザー名>`）に `abis-2027-launcher-windows` フォルダができ、エクスプローラーで開きます。
+    デスクトップに `abis-2027-launcher-windows` フォルダができ、エクスプローラーで開きます。
 
 - このコマンドは長いですが簡単に解説しておきます。本質は「ダウンロードして、解凍して、開く」というシンプルな作業です。
     - **ファイルのダウンロード**
@@ -87,8 +87,8 @@
         - `; if ($?) {`
         - 「もし前の作業（ダウンロード）が無事に成功していたら、次の作業に進む」という安全確認の合図です。失敗した場合はここでストップします。
     - **解凍用フォルダの作成**
-        - `New-Item -ItemType Directory -Force "$HOME\abis-2027-launcher-windows" | Out-Null`
-        - 「ホームフォルダ」に、中身を取り出すための新しいフォルダを作成します。`-Force`があるため、すでに同じ名前のフォルダがあってもエラーにならず準備してくれます。`Out-Null`は「作成しました」という報告メッセージを隠すためのものです。
+        - `New-Item -ItemType Directory -Force "$HOME\Desktop\abis-2027-launcher-windows" | Out-Null`
+        - デスクトップに、中身を取り出すための新しいフォルダを作成します。`-Force`があるため、すでに同じ名前のフォルダがあってもエラーにならず準備してくれます。`Out-Null`は「作成しました」という報告メッセージを隠すためのものです。
     - **ZIPファイルの解凍**
         - `tar.exe -xf "$env:TEMP\..." -C "$HOME\..."`
         - 手順1で一時保存したZIPファイルを、手順3で作った新しいフォルダに向かって解凍（展開）します。
@@ -96,6 +96,8 @@
         - `; if ($?) { explorer.exe "$HOME\..." } }`
         - 「もし解凍が成功していたら」、いつものWindowsの画面（エクスプローラー）で、解凍されたばかりのフォルダをパッと開きます。
     - 「作業する → 成功したら次へ」を繰り返すことで、途中でエラーが起きても変なファイルが展開されないよう安全に作られた一行コマンドです。
+
+PowerShell はもう閉じてかまいません。
 
 3. **エクスプローラーでファイルを確認します。**
 
@@ -107,7 +109,6 @@
     | `3_Stop_Lin4Neuro.bat` | 講習のたびに、解析環境を終了する |
     | `4_Configure_WSL.bat` | 環境チェックで「メモリが足りない」と出たときに、Docker が使えるメモリを増やす（もう一度実行すると元に戻せます） |
 
-    PowerShell はもう閉じてかまいません。
 
 - **フォルダを見つけやすくするには**：エクスプローラーで `abis-2027-launcher-windows` フォルダを右クリックし、「クイック アクセスにピン留めする」を選んでおくと便利です。
 
