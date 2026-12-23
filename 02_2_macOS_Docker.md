@@ -3,10 +3,12 @@
 - [512GB以上ある外付けSSDの準備](#anchorB)
 - [FreeSurfer ライセンスの入手](#anchorC)
 - [Docker Desktop のインストール](#anchorD)
-- [Docker Desktop の設定](#anchorF)
-- [ランチャーの入手](#anchorE)
-
+- [Docker Desktop の設定](#anchorE)
+- [ランチャーの入手](#anchorF)
 - [トラブルシューティング](#anchorX)
+
+**告知(2026/12/23): Dockerコンテナをアップデートしました。ランチャーを再びダウンロードしていただき、 `1_Download_Image.bat` をダブルクリックしていただくことで最新版を入手できます。その際、26.12 は削除してもらってかまいません。最新版は日本語入力ができるようになり、コンテナへの日本語コピー＆ペーストにも対応しました。**
+
 
 <a id="anchor0"></a>
 
@@ -78,7 +80,7 @@
     softwareupdate --install-rosetta --agree-to-license
     ```
 
-<a id="anchorF"></a>
+<a id="anchorE"></a>
 
 ## Docker Desktop の設定
 
@@ -87,7 +89,7 @@
 - **上限を今より小さくすると、Docker 内のイメージがすべて消えます。** 増やす方向にのみ変更してください。
 - メモリやRosettaの設定は、後述のランチャーの `0_Check_Environment.command` で確認し、必要に応じて `4_Configure_Docker.command` で変更できます。
 
-<a id="anchorE"></a>
+<a id="anchorF"></a>
 
 ## ランチャーの入手
 
@@ -106,6 +108,29 @@
     ```
 
     デスクトップに `abis-2027-launcher-macos` フォルダができ、Finder で開きます。
+
+- このコマンドは長いですが簡単に解説しておきます。本質は「ダウンロードして、解凍して、開く」というシンプルな作業です。
+
+    - **ディレクトリの移動**
+
+        - `cd ~/Desktop; set -o pipefail`
+        - デスクトップに移動し、`set -o pipefail` でその後のスクリプトがエラーになったらきちんとエラーで終わるようにします。
+
+    - **ファイルのダウンロード**
+
+        - `curl -fsSL リンク`
+        - リンク先から abis-2027-launcher-macos.tar.gz ファイルをダウンロードします。
+
+    - **ファイルの展開**
+
+        - `tar xz`
+        - ダウンロードした abis-2027-launcher-macos.tar.gz ファイルを展開します。
+
+    - **フォルダを自動で開く**
+
+        - `open ~/Desktop/abis-2027-launcher-macos`
+        - ファインダーで abis-2027-launcher-macos フォルダを開きます。
+        
 
 3. **Finder でファイルを確認します。**
 
@@ -128,8 +153,8 @@
 
 5. **コンテナを実行します。**
 
-    - `2_Start_Lin4Neuro.command` をダブルクリックします。最初に共有フォルダを確認されますので、SSD
-ドライブに作成した `share` フォルダを指定してください。
+    - `2_Start_Lin4Neuro.command` をダブルクリックします。最初に共有フォルダを確認されますので、SSDドライブに作成した `share` フォルダを指定してください。
+    - コンテナ内で日本語を入力したいときは、 "Ctrl + Shift" を押してください。日本語モードと英語モードが切り替わります。
 
 6. **コンテナを終了します。**
 
@@ -138,8 +163,9 @@
 
 ### ランチャーを新しくするとき
 
-- 同じ 1 行をもう一度実行してください。ランチャーのファイルが上書きされます。
-- いま使っている版は、フォルダの中の `README.txt` の「版」の行で確認できます。
+- 2026/12/23 にランチャーをアップデートしました。
+- 上の `cd ~/Desktop` から始まるコマンドをターミナルにコピペしてもう一度実行してください。ランチャーのファイルが上書きされます。
+- いま使っている版は、フォルダの中の `VERSION.txt` で確認できます。現在の最新版は `version: 2026.12.23` です。
 - `abis_check_result.txt`（環境チェックの結果）はそのまま残ります。
 
 ----
@@ -159,10 +185,10 @@
 - ブラウザでダウンロードしたファイルを使っている可能性があります。ターミナルで次の 1 行を実行してから、もう一度ダブルクリックしてください。
 
     ```
-    xattr -dr com.apple.quarantine ~/abis-2027-launcher-macos
+    xattr -dr com.apple.quarantine ~/Desktop/abis-2027-launcher-macos
     ```
 
-- フォルダをホーム以外の場所（ダウンロード フォルダなど）に置いている場合は、`~/abis-2027-launcher-macos` の部分をそのフォルダに置き換えてください。ターミナルに `xattr -dr com.apple.quarantine ` まで入力し（最後に半角スペース）、Finder からフォルダをターミナルにドラッグすると、場所が自動で入力されます。
+- フォルダをデスクトップ以外の場所（ダウンロード フォルダなど）に置いている場合は、`~/Desktop/abis-2027-launcher-macos` の部分をそのフォルダに置き換えてください。ターミナルに `xattr -dr com.apple.quarantine ` まで入力し（最後に半角スペース）、Finder からフォルダをターミナルにドラッグすると、場所が自動で入力されます。
 
 #### `curl: (6) Could not resolve host` と表示される
 
@@ -191,14 +217,4 @@
     - Troubleshoot の画面で、 "Uninstall" をクリックします。
 
     <img src="img/docker-mac-25.svg" >
-
-- 2025年1月より前に Docker Desktop をインストールされた方は、Apple に マルウェアとして誤認識されるという事態が発生します。その場合、以下のような画面が表示されます。
-
-    <img src="img/docker_malware_warning.png" width="50%">
-    <img src="img/docker_malware_warning2.png" width="50%">
-
-- このような場合の対処法がいくつか紹介されているので、それらをご参考にして Docker Desktop の過去のバージョンを削除し、最新バージョンをインストールしてください。
-
-    - [Docker Desktopがマルウェア扱いされてしまった時の対処](https://qiita.com/rena_n/items/f77a40bfd91872b68153)
-    - [Mac版Docker Desktopがマルウェア扱いされる場合の対処法](https://zenn.dev/persona/articles/d2a73584d85f73)
 
